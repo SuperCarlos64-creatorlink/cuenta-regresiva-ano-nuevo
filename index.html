@@ -1,84 +1,36 @@
 <!doctype html>
-<html lang="es">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Cuenta regresiva de Año Nuevo — Sibaja Tech</title>
-<meta name="description" content="Cuenta regresiva exacta para Año Nuevo y para cualquier año.">
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>???% — Cuenta de Año Nuevo</title>
 <style>
-*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:radial-gradient(circle at 50% -10%,#164e63,#020617 55%);color:#f8fafc;min-height:100vh}
-main{max-width:1200px;margin:auto;padding:28px 16px 48px;text-align:center}
-h1{font-size:clamp(2rem,7vw,4.5rem);margin:.2em 0}.sub{color:#bae6fd;font-size:clamp(1rem,3vw,1.25rem)}
-.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin:28px 0}
-.card{background:rgba(15,23,42,.78);border:1px solid #155e75;border-radius:20px;padding:20px 6px;box-shadow:0 12px 35px #0008}
-.num{font-size:clamp(2.6rem,10vw,6.5rem);font-weight:900;font-variant-numeric:tabular-nums;color:#22d3ee}.lab{color:#cbd5e1;text-transform:uppercase;letter-spacing:.12em;font-size:.8rem}
-.exact{font-size:clamp(1rem,3.5vw,1.4rem);background:#082f49;border:1px solid #0ea5e9;border-radius:16px;padding:16px;line-height:1.6}
-.panel{margin-top:28px;background:rgba(15,23,42,.82);border:1px solid #334155;border-radius:20px;padding:20px;text-align:left}
-.panel h2{text-align:center;margin-top:0}label{display:block;margin-bottom:8px;color:#e2e8f0}
-.row{display:flex;gap:10px;flex-wrap:wrap}input{flex:1;min-width:180px;padding:14px;border-radius:12px;border:1px solid #475569;background:#020617;color:white;font-size:1.1rem}
-button{padding:14px 20px;border:0;border-radius:12px;background:#06b6d4;color:#082f49;font-weight:900;font-size:1rem;cursor:pointer}
-#resultado{margin-top:16px;line-height:1.7;font-size:1.08rem}.years{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;margin-top:16px}
-.year{background:#0f172a;border:1px solid #1e293b;border-radius:14px;padding:14px}.year b{color:#facc15;font-size:1.25rem}.year span{display:block;color:#cbd5e1;margin-top:5px;font-variant-numeric:tabular-nums}
-footer{color:#94a3b8;margin-top:28px}@media(max-width:560px){.grid{grid-template-columns:repeat(2,1fr)}}
-.bigwrap{background:rgba(2,6,23,.88);border:2px solid #06b6d4;border-radius:24px;padding:22px 10px;margin:24px 0;box-shadow:0 0 45px #0891b266}.biglabel{color:#bae6fd;text-transform:uppercase;letter-spacing:.16em;font-weight:800}.bignum{font-size:clamp(2.4rem,11vw,8.5rem);line-height:1.05;font-weight:1000;color:#fff;font-variant-numeric:tabular-nums;white-space:nowrap;text-shadow:0 0 24px #06b6d4}.bigunit{color:#facc15;font-size:clamp(1.2rem,4vw,2rem);font-weight:900}
-</style>
-</head>
-<body><main>
-<div style="font-size:3rem">🎆</div>
-<h1>Cuenta regresiva para <span id="anio">Año Nuevo</span></h1>
-<p class="sub">Tiempo exacto según la hora de tu dispositivo</p>
-<section class="bigwrap" aria-label="Milisegundos restantes"><div class="biglabel">Milisegundos para Año Nuevo</div><div class="bignum" id="numeroGrandote">0</div><div class="bigunit">milisegundos</div></section>
-<section class="grid" aria-label="Cuenta regresiva principal">
-<div class="card"><div class="num" id="dias">0</div><div class="lab">Días</div></div>
-<div class="card"><div class="num" id="horas">0</div><div class="lab">Horas</div></div>
-<div class="card"><div class="num" id="minutos">0</div><div class="lab">Minutos</div></div>
-<div class="card"><div class="num" id="segundos">0</div><div class="lab">Segundos</div></div>
-<div class="card"><div class="num" id="milisegundos">000</div><div class="lab">Milisegundos</div></div>
-</section>
-<div class="exact" id="exacto"></div>
-
-<section class="panel">
-<h2>🔎 Cuenta regresiva para cualquier año</h2>
-<label for="buscarAnio">Escribe un año, desde el más viejo hasta el futuro:</label>
-<div class="row"><input id="buscarAnio" type="number" min="1" max="9999" step="1" placeholder="Ejemplo: 2030"><button id="calcular">Calcular</button></div>
-<div id="resultado"></div>
-</section>
-
-<section class="panel">
-<h2>📅 Los próximos 100 Años Nuevos</h2>
-<div class="years" id="lista"></div>
-</section>
-<footer>Hecha por Sibaja Tech · Se actualiza sola con milisegundos</footer>
-</main>
-<script>
+*{box-sizing:border-box}html,body{margin:0;min-height:100%}body{font-family:Arial Black,Impact,system-ui,sans-serif;background:#f4f1e8;color:#111;overflow:hidden;background-image:radial-gradient(#1113 1px,transparent 1.4px);background-size:9px 9px}
+main{min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;position:relative}
+main:before{content:"";position:absolute;inset:4vmin;border:6px solid #111;pointer-events:none;box-shadow:12px 12px 0 #e11d48}
+.q{font-size:clamp(3rem,12vw,9rem);line-height:.9;letter-spacing:.08em}
+.pct{font-size:clamp(4.2rem,19vw,15rem);line-height:1;font-variant-numeric:tabular-nums;text-shadow:7px 7px 0 #e11d48;white-space:nowrap}
+.bar{width:min(88vw,900px);height:34px;border:5px solid #111;background:white;margin-top:28px;overflow:hidden}
+.fill{height:100%;width:0;background:repeating-linear-gradient(45deg,#e11d48 0 18px,#111 18px 36px);transition:width .05s linear}
+.msg{font-family:system-ui,sans-serif;font-weight:900;font-size:clamp(1.1rem,4vw,2rem);margin-top:24px;text-transform:uppercase;letter-spacing:.12em}
+.time{font-family:ui-monospace,monospace;font-weight:700;margin-top:10px;font-size:clamp(.95rem,3vw,1.25rem)}
+.boom{animation:boom .45s infinite alternate}@keyframes boom{from{transform:scale(1) rotate(-1deg)}to{transform:scale(1.05) rotate(1deg)}}
+</style></head><body><main id="main">
+<div class="q">???</div>
+<div class="pct" id="pct">0%</div>
+<div class="bar"><div class="fill" id="fill"></div></div>
+<div class="msg" id="msg">Cargando Año Nuevo…</div>
+<div class="time" id="time"></div>
+</main><script>
 const $=id=>document.getElementById(id);
-const fmt=new Intl.NumberFormat('es-MX');
-function fechaAnio(y){const d=new Date(0);d.setFullYear(y,0,1);d.setHours(0,0,0,0);return d}
-function partes(ms){ms=Math.max(0,ms);const s=Math.floor(ms/1000);return{d:Math.floor(s/86400),h:Math.floor(s%86400/3600),m:Math.floor(s%3600/60),s:s%60,ms:Math.floor(ms%1000),totalMs:Math.floor(ms),totalSegundos:s,totalMinutos:Math.floor(s/60),totalHoras:Math.floor(s/3600)}}
-function texto(ms){const p=partes(ms);return `${fmt.format(p.d)} días, ${p.h} horas, ${p.m} minutos, ${p.s} segundos y ${p.ms} milisegundos`}
-let objetivo;
-function fijarObjetivo(){const ahora=new Date();objetivo=fechaAnio(ahora.getFullYear()+1);$('anio').textContent=objetivo.getFullYear()}
-function actualizar(){
- const ahora=new Date();if(ahora>=objetivo)fijarObjetivo();
- const ms=objetivo-ahora,p=partes(ms);
- $('numeroGrandote').textContent=fmt.format(p.totalMs);$('dias').textContent=fmt.format(p.d);$('horas').textContent=String(p.h).padStart(2,'0');$('minutos').textContent=String(p.m).padStart(2,'0');$('segundos').textContent=String(p.s).padStart(2,'0');$('milisegundos').textContent=String(p.ms).padStart(3,'0');
- $('exacto').innerHTML=`Faltan exactamente <b>${texto(ms)}</b><br><small>Son ${fmt.format(p.totalMs)} milisegundos en total (${fmt.format(p.totalSegundos)} segundos) · Llega el 1 de enero de ${objetivo.getFullYear()} a las 12:00 a. m.</small>`;
- actualizarLista(ahora);
+function inicio(y){const d=new Date(0);d.setFullYear(y,0,1);d.setHours(0,0,0,0);return d}
+function tick(){
+ const ahora=new Date(),ini=inicio(ahora.getFullYear()),fin=inicio(ahora.getFullYear()+1);
+ const total=fin-ini,restan=fin-ahora,pct=(ahora-ini)/total*100;
+ $('pct').textContent=pct.toFixed(6)+'%';
+ $('fill').style.width=pct+'%';
+ const s=Math.floor(restan/1000),ms=Math.floor(restan%1000);
+ $('time').textContent=`Faltan ${s.toLocaleString('es-MX')} segundos y ${String(ms).padStart(3,'0')} milisegundos`;
+ if(restan<=60000){$('msg').textContent='¡Ya casi explota!';$('main').classList.add('boom')}
+ if(restan<=1000){$('pct').textContent='100%';$('msg').textContent='¡Feliz Año Nuevo!'}
+ requestAnimationFrame(tick);
 }
-function actualizarLista(ahora){
- const primero=ahora.getFullYear()+1;let html='';
- for(let i=0;i<100;i++){const y=primero+i;html+=`<div class="year"><b>${y}</b><span>Faltan ${texto(fechaAnio(y)-ahora)}</span></div>`}
- $('lista').innerHTML=html;
-}
-function calcular(){
- const y=Number($('buscarAnio').value);
- if(!Number.isInteger(y)||y<1||y>9999){$('resultado').textContent='Escribe un año válido entre 1 y 9999.';return}
- const ahora=new Date(),fecha=fechaAnio(y),ms=fecha-ahora;
- $('resultado').innerHTML=ms>=0
-  ?`Para el <b>1 de enero de ${y}</b> faltan <b>${texto(ms)}</b>.`
-  :`El <b>1 de enero de ${y}</b> ya pasó hace <b>${texto(-ms)}</b>.`;
-}
-$('calcular').addEventListener('click',calcular);
-$('buscarAnio').addEventListener('keydown',e=>{if(e.key==='Enter')calcular()});
-fijarObjetivo();actualizar();setInterval(actualizar,16);
+tick();
 </script></body></html>
