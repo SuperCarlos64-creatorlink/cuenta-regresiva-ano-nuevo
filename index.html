@@ -1,15 +1,16 @@
 <!doctype html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>???% — Cuenta de Año Nuevo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Bangers&display=swap" rel="stylesheet">
 <style>
-*{box-sizing:border-box}html,body{margin:0;min-height:100%}body{font-family:Arial Black,Impact,system-ui,sans-serif;background:#f4f1e8;color:#111;overflow:hidden;background-image:radial-gradient(#1113 1px,transparent 1.4px);background-size:9px 9px}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%}body{font-family:Bangers,Arial Black,Impact,system-ui,sans-serif;background:#f4f1e8;color:#111;overflow:hidden;background-image:radial-gradient(#1113 1px,transparent 1.4px);background-size:9px 9px}
 main{min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;position:relative}
 main:before{content:"";position:absolute;inset:4vmin;border:6px solid #111;pointer-events:none;box-shadow:12px 12px 0 #e11d48}
-.q{font-size:clamp(3rem,12vw,9rem);line-height:.9;letter-spacing:.08em}
-.pct{font-size:clamp(4.2rem,19vw,15rem);line-height:1;font-variant-numeric:tabular-nums;text-shadow:7px 7px 0 #e11d48;white-space:nowrap}
+.q{font-size:clamp(3.5rem,14vw,10rem);line-height:.9;letter-spacing:.08em;transform:rotate(-3deg);color:#7c3aed;-webkit-text-stroke:3px #111;text-shadow:5px 5px 0 #f0abfc}
+.pct{font-size:clamp(4.5rem,20vw,16rem);line-height:1;letter-spacing:.02em;color:#d946ef;-webkit-text-stroke:4px #111;text-shadow:8px 8px 0 #111,14px 14px 0 #7c3aed;white-space:nowrap;transform:rotate(-2deg) skewX(-4deg)}
 .bar{width:min(88vw,900px);height:34px;border:5px solid #111;background:white;margin-top:28px;overflow:hidden}
 .fill{height:100%;width:0;background:repeating-linear-gradient(45deg,#e11d48 0 18px,#111 18px 36px);transition:width .05s linear}
-.msg{font-family:system-ui,sans-serif;font-weight:900;font-size:clamp(1.1rem,4vw,2rem);margin-top:24px;text-transform:uppercase;letter-spacing:.12em}
+.msg{font-family:Bangers,system-ui,sans-serif;font-weight:900;font-size:clamp(1.1rem,4vw,2rem);margin-top:24px;text-transform:uppercase;letter-spacing:.12em}
 .time{font-family:ui-monospace,monospace;font-weight:700;margin-top:10px;font-size:clamp(.95rem,3vw,1.25rem)}
 .boom{animation:boom .45s infinite alternate}@keyframes boom{from{transform:scale(1) rotate(-1deg)}to{transform:scale(1.05) rotate(1deg)}}
 </style></head><body><main id="main">
