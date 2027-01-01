@@ -18,8 +18,12 @@ main:before{content:"";position:absolute;inset:4vmin;border:6px solid #111;point
 <div class="bar"><div class="fill" id="fill"></div></div>
 <div class="msg" id="msg">Cargando Año Nuevo…</div>
 <div class="time" id="time"></div>
+<button id="sound" style="margin-top:20px;padding:14px 22px;border:4px solid #111;background:#e11d48;color:white;font:900 1rem system-ui;cursor:pointer;box-shadow:6px 6px 0 #111">🔊 Activar sonido pip</button>
 </main><script>
 const $=id=>document.getElementById(id);
+let audio=null,ultimoPip=0;
+function pip(freq=880,dur=.09,vol=.18){if(!audio)return;const o=audio.createOscillator(),g=audio.createGain();o.type='square';o.frequency.value=freq;g.gain.setValueAtTime(vol,audio.currentTime);g.gain.exponentialRampToValueAtTime(.001,audio.currentTime+dur);o.connect(g).connect(audio.destination);o.start();o.stop(audio.currentTime+dur)}
+$('sound').addEventListener('click',async()=>{audio=new (window.AudioContext||window.webkitAudioContext)();await audio.resume();pip(880,.12,.2);$('sound').textContent='🔊 Sonido activado'});
 function inicio(y){const d=new Date(0);d.setFullYear(y,0,1);d.setHours(0,0,0,0);return d}
 function tick(){
  const ahora=new Date(),ini=inicio(ahora.getFullYear()),fin=inicio(ahora.getFullYear()+1);
@@ -28,6 +32,8 @@ function tick(){
  $('fill').style.width=pct+'%';
  const s=Math.floor(restan/1000),ms=Math.floor(restan%1000);
  $('time').textContent=`Faltan ${s.toLocaleString('es-MX')} segundos y ${String(ms).padStart(3,'0')} milisegundos`;
+ const intervalo=restan<=10000?250:restan<=60000?500:1000;
+ if(audio&&Date.now()-ultimoPip>=intervalo){ultimoPip=Date.now();pip(restan<=10000?1560:restan<=60000?1175:880,restan<=10000?.16:.09,.2)}
  if(restan<=60000){$('msg').textContent='¡Ya casi explota!';$('main').classList.add('boom')}
  if(restan<=1000){$('pct').textContent='100%';$('msg').textContent='¡Feliz Año Nuevo!'}
  requestAnimationFrame(tick);
